@@ -94,11 +94,11 @@ fi
 
 if [[ $NO_PUSH -eq 0 ]]; then
   push_ok=0
-  if git push -q origin "$BRANCH" 2>/dev/null; then
-    push_ok=1
-  elif [[ -n "${HTTPS_PROXY:-}" ]] && git -c "http.https://github.com.proxy=${HTTPS_PROXY}" push -q origin "$BRANCH" 2>/dev/null; then
-    push_ok=1
-  fi
+  for attempt in 1 2 3; do
+    if git push -q origin "$BRANCH" 2>/dev/null; then push_ok=1; break; fi
+    if [[ -n "${HTTPS_PROXY:-}" ]] && git -c "http.https://github.com.proxy=${HTTPS_PROXY}" push -q origin "$BRANCH" 2>/dev/null; then push_ok=1; break; fi
+    sleep 2
+  done
   if [[ $push_ok -eq 0 ]]; then
     echo "× 推送失败：检查网络/代理（git 对 github.com 配置的代理: $(git config --get 'http.https://github.com.proxy' || echo 未设置)）" >&2
     exit 1
