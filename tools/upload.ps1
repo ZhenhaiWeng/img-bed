@@ -78,13 +78,13 @@ try {
   foreach ($d in $added) {
     if ($seen.ContainsKey($d)) { continue }
     $seen[$d] = $true
-    $cdn = "https://cdn.jsdelivr.net/gh/$GhUser/$GhRepo@$Branch/$d"
+    $main = "https://gcore.jsdelivr.net/gh/$GhUser/$GhRepo@$Branch/$d"
     Write-Host "== $($d -replace '^images/', '') =="
-    Write-Host "  jsDelivr : $cdn"
-    Write-Host "  Gcore    : https://gcore.jsdelivr.net/gh/$GhUser/$GhRepo@$Branch/$d"
-    Write-Host "  ghproxy  : https://ghproxy.net/https://raw.githubusercontent.com/$GhUser/$GhRepo/$Branch/$d"
-    Write-Host "  RAW(proxy): https://github.com/$GhUser/$GhRepo/raw/$Branch/$d"
-    Write-Host "  Markdown : ![]($cdn)"
+    Write-Host "  gcore(main): $main"
+    Write-Host "  jsDelivr   : https://cdn.jsdelivr.net/gh/$GhUser/$GhRepo@$Branch/$d"
+    Write-Host "  ghproxy    : https://ghproxy.net/https://raw.githubusercontent.com/$GhUser/$GhRepo/$Branch/$d"
+    Write-Host "  RAW(proxy) : https://github.com/$GhUser/$GhRepo/raw/$Branch/$d"
+    Write-Host "  Markdown   : ![]($main)"
     Write-Host ""
   }
 } finally {

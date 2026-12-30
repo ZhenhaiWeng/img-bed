@@ -11,15 +11,16 @@
 
 拿到仓库内路径 `images/2026/12/20261231-3f9a2c1b.png` 后，可用以下任一地址访问：
 
-| 线路 | URL 模板 | 说明 |
+| 线路 | URL 模板 | 实测 |
 |---|---|---|
-| jsDelivr（主） | `https://cdn.jsdelivr.net/gh/ZhenhaiWeng/img-bed@main/images/...` | 全球 CDN，支持 `?v=` 版本参数 |
-| jsDelivr Gcore | `https://gcore.jsdelivr.net/gh/ZhenhaiWeng/img-bed@main/images/...` | 主线路不通时换这个 |
-| jsDelivr Fastly | `https://fastly.jsdelivr.net/gh/ZhenhaiWeng/img-bed@main/images/...` | 备用 |
-| ghproxy 镜像 | `https://ghproxy.net/https://raw.githubusercontent.com/ZhenhaiWeng/img-bed/main/images/...` | 第三方转发，非官方，应急用 |
+| jsDelivr Gcore（**主**） | `https://gcore.jsdelivr.net/gh/ZhenhaiWeng/img-bed@main/images/...` | 200 直接出图，图片正常 |
+| jsDelivr cdn（备用） | `https://cdn.jsdelivr.net/gh/ZhenhaiWeng/img-bed@main/images/...` | 目前对本仓库 301 → raw.githubusercontent.com，国内会失败 |
+| jsDelivr Fastly（备用） | `https://fastly.jsdelivr.net/gh/ZhenhaiWeng/img-bed@main/images/...` | 同上，301 → raw |
+| ghproxy 镜像 | `https://ghproxy.net/https://raw.githubusercontent.com/ZhenhaiWeng/img-bed/main/images/...` | 200 直接出图，第三方转发，仅应急 |
 | GitHub 直链 | `https://github.com/ZhenhaiWeng/img-bed/raw/main/images/...` | 会 302 到 raw.githubusercontent.com，国内打不开，需代理 |
 
-注意：`raw.githubusercontent.com` 在国内被污染/阻断，`github.com/.../raw/...` 也不要用。
+> 实测时间 2026-12-31（出口为代理，非国内家宽）。`raw.githubusercontent.com` 在国内被污染/阻断，
+> 而 jsDelivr 主域对未进入自身缓存的文件会 301 回 raw，所以**默认用 gcore 域名**，并保留 ghproxy 兜底。
 
 ## 上传图片
 

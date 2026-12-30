@@ -112,13 +112,12 @@ seen="|"
 for d in "${ADDED[@]}"; do
   case "$seen" in *"|$d|"*) continue ;; esac
   seen="${seen}${d}|"
-  cdn="https://cdn.jsdelivr.net/gh/${GH_USER}/${GH_REPO}@${BRANCH}/${d}"
+  main="https://gcore.jsdelivr.net/gh/${GH_USER}/${GH_REPO}@${BRANCH}/${d}"
   echo
   echo "【${d#images/}】"
-  echo "  jsDelivr  : $cdn"
-  echo "  Gcore     : https://gcore.jsdelivr.net/gh/${GH_USER}/${GH_REPO}@${BRANCH}/${d}"
-  echo "  Fastly    : https://fastly.jsdelivr.net/gh/${GH_USER}/${GH_REPO}@${BRANCH}/${d}"
+  echo "  gcore(主) : $main"
+  echo "  jsDelivr  : https://cdn.jsdelivr.net/gh/${GH_USER}/${GH_REPO}@${BRANCH}/${d}"
   echo "  ghproxy   : https://ghproxy.net/https://raw.githubusercontent.com/${GH_USER}/${GH_REPO}/${BRANCH}/${d}"
   echo "  RAW(需代理): https://github.com/${GH_USER}/${GH_REPO}/raw/${BRANCH}/${d}"
-  echo "  Markdown  : ![](${cdn})"
+  echo "  Markdown  : ![](${main})"
 done
