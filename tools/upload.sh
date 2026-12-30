@@ -40,6 +40,14 @@ if [[ ${#FILES[@]} -eq 0 ]]; then
   exit 1
 fi
 
+# 先把相对路径解析成绝对路径（后面会 cd 到仓库目录）
+for i in "${!FILES[@]}"; do
+  f="${FILES[$i]}"
+  if [[ -f "$f" ]]; then
+    FILES[$i]="$(cd "$(dirname "$f")" && pwd)/$(basename "$f")"
+  fi
+done
+
 cd "$REPO_DIR"
 
 ADDED=()
@@ -111,6 +119,6 @@ for d in "${ADDED[@]}"; do
   echo "  Gcore     : https://gcore.jsdelivr.net/gh/${GH_USER}/${GH_REPO}@${BRANCH}/${d}"
   echo "  Fastly    : https://fastly.jsdelivr.net/gh/${GH_USER}/${GH_REPO}@${BRANCH}/${d}"
   echo "  ghproxy   : https://ghproxy.net/https://raw.githubusercontent.com/${GH_USER}/${GH_REPO}/${BRANCH}/${d}"
-  echo "  GitHub    : https://github.com/${GH_USER}/${GH_REPO}/raw/${BRANCH}/${d}"
+  echo "  RAW(需代理): https://github.com/${GH_USER}/${GH_REPO}/raw/${BRANCH}/${d}"
   echo "  Markdown  : ![](${cdn})"
 done

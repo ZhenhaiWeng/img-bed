@@ -1,9 +1,9 @@
 # img-bed uploader (Windows PowerShell 5.1+)
 # Usage: .\tools\upload.ps1 [-Dir blog] [-NoPush] <images...>
 param(
+  [Parameter(Position = 0, ValueFromRemainingArguments = $true)][string[]]$Files,
   [string]$Dir = "",
-  [switch]$NoPush,
-  [Parameter(ValueFromRemainingArguments = $true)][string[]]$Files
+  [switch]$NoPush
 )
 
 $ErrorActionPreference = "Stop"
@@ -83,7 +83,7 @@ try {
     Write-Host "  jsDelivr : $cdn"
     Write-Host "  Gcore    : https://gcore.jsdelivr.net/gh/$GhUser/$GhRepo@$Branch/$d"
     Write-Host "  ghproxy  : https://ghproxy.net/https://raw.githubusercontent.com/$GhUser/$GhRepo/$Branch/$d"
-    Write-Host "  GitHub   : https://github.com/$GhUser/$GhRepo/raw/$Branch/$d"
+    Write-Host "  RAW(proxy): https://github.com/$GhUser/$GhRepo/raw/$Branch/$d"
     Write-Host "  Markdown : ![]($cdn)"
     Write-Host ""
   }

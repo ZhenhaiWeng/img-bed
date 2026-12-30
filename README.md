@@ -16,10 +16,10 @@
 | jsDelivr（主） | `https://cdn.jsdelivr.net/gh/ZhenhaiWeng/img-bed@main/images/...` | 全球 CDN，支持 `?v=` 版本参数 |
 | jsDelivr Gcore | `https://gcore.jsdelivr.net/gh/ZhenhaiWeng/img-bed@main/images/...` | 主线路不通时换这个 |
 | jsDelivr Fastly | `https://fastly.jsdelivr.net/gh/ZhenhaiWeng/img-bed@main/images/...` | 备用 |
-| ghproxy 镜像 | `https://ghproxy.net/https://raw.githubusercontent.com/ZhenhaiWeng/img-bed/main/images/...` | 第三方，非官方，仅应急 |
-| GitHub 直链 | `https://github.com/ZhenhaiWeng/img-bed/raw/main/images/...` | 可下浏览器直开，但不适合放网页里 |
+| ghproxy 镜像 | `https://ghproxy.net/https://raw.githubusercontent.com/ZhenhaiWeng/img-bed/main/images/...` | 第三方转发，非官方，应急用 |
+| GitHub 直链 | `https://github.com/ZhenhaiWeng/img-bed/raw/main/images/...` | 会 302 到 raw.githubusercontent.com，国内打不开，需代理 |
 
-注意：`raw.githubusercontent.com` 在国内被污染/阻断，不要用。
+注意：`raw.githubusercontent.com` 在国内被污染/阻断，`github.com/.../raw/...` 也不要用。
 
 ## 上传图片
 
@@ -40,6 +40,16 @@ bash tools/upload.sh -d blog 封面.webp      # → images/YYYY/MM/blog/xxx.webp
 脚本会自动：哈希重命名 → 复制到 `images/年/月/` → `git commit` → `git push` → 打印 5 条可直接使用的 URL。
 
 也可以直接在 GitHub 网页把图片拖进 `images/` 对应目录，效果一样。
+
+### 用 PicGo / PicList 客户端上传（可选）
+
+在 GitHub 图床里填：
+
+- 仓库名：`ZhenhaiWeng/img-bed`
+- 分支：`main`
+- Token：GitHub → Settings → Developer settings → Personal access tokens，勾 `repo` 权限
+- 自定义域名：`https://cdn.jsdelivr.net/gh/ZhenhaiWeng/img-bed@main`
+- 存储路径（可选）：`images/`（PicGo 默认按日期再分层）
 
 ## 缓存与更新
 
